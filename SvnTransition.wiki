@@ -19,3 +19,18 @@ Note for Mac's users: the correct syntax is the following for the above sed repl
 {{{
 find . -name "entries" -exec sed -i '' 's=https://brandenb@svn.nordita.org:/svn/pencil-code=https://AxelBrandenburg@pencil-code.googlecode.com/svn=' '{}' \;
 }}}
+
+== No google account yet ==
+
+Give you google email account to one of the project owner, who can add you as a member.
+
+== email commit notification ==
+
+You need to sign up to the commits mailing list; see
+[http://groups.google.com/group/pencil-code-commits]
+
+== Want to discuss pencil code issues ==
+
+Sign up to the mailing list
+[http://groups.google.com/group/pencil-code-issues].
+This replaces the previous pencil-code discuss mailing list.
