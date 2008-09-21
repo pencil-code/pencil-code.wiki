@@ -2,8 +2,6 @@ If you have already checked out the code under Nordita's svn, you can just chang
 
 {{{
 find . -name "entries" -exec sed -i 's=https://brandenb@svn.nordita.org:/svn/pencil-code=https://AxelBrandenburg@pencil-code.googlecode.com/svn=' '{}' \;
-
-find . -name "entries" -exec sed -i 's=f9f1ee42-4cc3-42be-9c2f-c9a278fa8175=8dccdcdb-d154-0410-a731-2bb81d0cc138=' '{}' \;
 }}}
 
 Here brandenb has to be replaced by your previous nordita-svn name, and AxelBrandenburg has to be replaced by your google gmail name.
@@ -20,5 +18,4 @@ Note for Mac's users: the correct syntax is the following for the above sed repl
 
 {{{
 find . -name "entries" -exec sed -i '' 's=https://brandenb@svn.nordita.org:/svn/pencil-code=https://AxelBrandenburg@pencil-code.googlecode.com/svn=' '{}' \;
-find . -name "entries" -exec sed -i '' 's=f9f1ee42-4cc3-42be-9c2f-c9a278fa8175=8dccdcdb-d154-0410-a731-2bb81d0cc138=' '{}' \;
 }}}
