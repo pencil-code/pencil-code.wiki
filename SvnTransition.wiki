@@ -34,3 +34,8 @@ You need to sign up to the commits mailing list; see
 Sign up to the mailing list
 [http://groups.google.com/group/pencil-code-issues].
 This replaces the previous pencil-code discuss mailing list.
+
+=== Problems with svn? ===
+
+Visit [http://svnbook.red-bean.com/en/1.0/apa.html] if you have problems with svn.
+Given your cvs background, it is easy to forget about things like svn -resolved.
