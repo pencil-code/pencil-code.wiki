@@ -15,3 +15,10 @@ svn checkout https://pencil-code.googlecode.com/svn/trunk/ pencil-code --usernam
 }}}
 
 where AxelBrandenburg has to be replaced by your google gmail name. 
+
+Note for Mac's users: the correct syntax is the following for the above sed replacements
+
+{{{
+find . -name "entries" -exec sed -i '' 's=https://brandenb@svn.nordita.org:/svn/pencil-code=https://AxelBrandenburg@pencil-code.googlecode.com/svn=' '{}' \;
+find . -name "entries" -exec sed -i '' 's=f9f1ee42-4cc3-42be-9c2f-c9a278fa8175=8dccdcdb-d154-0410-a731-2bb81d0cc138=' '{}' \;
+}}}
