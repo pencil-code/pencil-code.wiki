@@ -28,6 +28,8 @@ find . -name "entries" -exec sed -i '' 's=https://brandenb@svn.nordita.org:/svn/
 === No google account yet ===
 
 Give you google email account to one of the project owner, who can add you as a member.
+When you have an account, go to your user profile and then to settings to get a special
+password that you use for svn.
 
 === email commit notification ===
 
