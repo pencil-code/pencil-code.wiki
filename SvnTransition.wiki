@@ -1,3 +1,8 @@
+The transition to google code seems to have worked fine for those who have tried it.
+A general comment seems to be that it is a bit slower than our own Nordita svn, and that the commit messages arrive a bit later than before, but this is probably acceptable.
+
+=== How to change your existing svn repository ===
+
 If you have already checked out the code under Nordita's svn, you can just change the settings, e.g. like
 
 {{{
