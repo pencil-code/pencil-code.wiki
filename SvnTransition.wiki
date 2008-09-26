@@ -45,4 +45,6 @@ This replaces the previous pencil-code discuss mailing list.
 === Problems with svn? ===
 
 Visit [http://svnbook.red-bean.com/en/1.0/apa.html] if you have problems with svn.
-Given your cvs background, it is easy to forget about things like svn -resolved.
+Given your cvs background, it is easy to forget about things like _svn -resolved_.
+Another important command would be _svn revert chemistry.f90_ if you deleted it
+by accident.
