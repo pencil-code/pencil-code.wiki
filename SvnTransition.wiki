@@ -50,3 +50,12 @@ Visit [http://svnbook.red-bean.com/en/1.0/apa.html] if you have problems with sv
 Given your cvs background, it is easy to forget about things like
 _svn resolved_. Another important command would be _svn revert chemistry.f90_
 if you deleted it by accident.
+
+=== More tips ===
+
+Unlike CVS, the $Id$ tag is not automatircally expanded.
+If the file's name is README, for exanple, one needs to say explicitly
+<pre>
+   svn propset svn:keywords 'Id' README
+</pre>
+to get the $Id$ keyword expanded.
