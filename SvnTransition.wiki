@@ -53,8 +53,8 @@ if you deleted it by accident.
 
 === More tips ===
 
-Unlike CVS, the $Id$ tag is not automatircally expanded.
-If the file's name is README, for exanple, one needs to say explicitly
+Unlike CVS, the $Id$ tag is not automatically expanded.
+If the file's name is README, for example, one needs to say explicitly
 <pre>
    svn propset svn:keywords 'Id' README
 </pre>
