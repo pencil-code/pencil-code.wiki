@@ -39,3 +39,9 @@ The list of merged revisions is the one that `svn mergeinfo' gave you before.
 
 
 Repeat 3.-6. whenever you want to merge again (and I suggest to merge about every 10-15 commits on trunk).
+
+<br><br>
+<hr>
+<p>PS: to check out the anelastic branch, say
+<p>
+svn co https://pencil-code.googlecode.com/svn/branches/anelastic-branch
