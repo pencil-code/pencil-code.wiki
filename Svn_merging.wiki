@@ -45,3 +45,7 @@ Repeat 3.-6. whenever you want to merge again (and I suggest to merge about ever
 <p>PS: to check out the anelastic branch, say
 <p>
 svn co https://pencil-code.googlecode.com/svn/branches/anelastic-branch
+
+<p>PPS: to merge the latest changes from the main trunk into the anelastic branch, say
+<p>
+svn merge https://pencil-code.googlecode.com/svn/trunk/
