@@ -49,3 +49,7 @@ svn co https://pencil-code.googlecode.com/svn/branches/anelastic-branch
 <p>PPS: to merge the latest changes from the main trunk into the anelastic branch, say
 <p>
 svn merge https://pencil-code.googlecode.com/svn/trunk/
+
+<p>PPPS: to go back to the main trunk, use
+<p>
+svn merge --reintegrate https://pencil-code.googlecode.com/svn/branches/anelastic-branch
