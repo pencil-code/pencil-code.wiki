@@ -60,7 +60,8 @@ If the file's name is README, for example, one needs to say explicitly
 </pre>
 to get the $Id$ keyword expanded.
 Likewise, if a file happened to be checked in as an excecutable, one can delete
-this property by saying
+this property (or do the opposite) by saying, e.g.,
 <pre>
    svn propdel svn:executable anelastic_hurdle.tex
+   svn propset svn:executable ON pc_remove_dot
 </pre>
