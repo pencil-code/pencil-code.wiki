@@ -65,3 +65,10 @@ this property (or do the opposite) by saying, e.g.,
    svn propdel svn:executable anelastic_hurdle.tex
    svn propset svn:executable ON pc_remove_dot
 </pre>
+What if my last check-in happened from another user-id?
+This can happen if you shared your unix account with somebody else,
+but he/she did his/her last checkin under his/her svn name.
+Then, try this:
+<pre>
+  svn --username=AxelBrandenburg update
+</pre>
