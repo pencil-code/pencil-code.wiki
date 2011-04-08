@@ -70,5 +70,5 @@ This can happen if you shared your unix account with somebody else,
 but he/she did his/her last checkin under his/her svn name.
 Then, try this:
 <pre>
-  svn --username=AxelBrandenburg update
+  svn --username=AxelBrandenburg@gmail.com update
 </pre>
