@@ -1,7 +1,5 @@
 #labels Phase-Implementation
-=Heading1=
-
-Social rules?
+=Social rules?=
 
 Hi guys,
 
