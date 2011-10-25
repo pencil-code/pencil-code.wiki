@@ -1,4 +1,6 @@
+#summary Social rules?
 #labels Phase-Implementation
+
 Hi guys,
 
 A fellow called Matthew Turk just gave a talk here at the museum. It
