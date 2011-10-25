@@ -2,14 +2,7 @@
 
 Hi guys,
 
-A fellow called Matthew Turk just gave a talk here at the museum. It
-turns out that he's a co-developer of this Enzo code, used on star
-formation, among other things, that is development pretty much like
-pencil, open-source, a team, version control, etc. Talking to him
-about code development, I asked if there were cases of flame fights or
-heated arguments in the Enzo community. He mentioned a couple of cases,
-and pointed me to *books* on open source development where such stuff
-is discussed.  Not surprisingly, it is quite a common occurrence.
+I discussed with a co-developer of a code that is development pretty much like pencil, open-source, a team, version control, etc. Talking to him about code development, I asked if there were cases of flame fights or heated arguments in the code community. He mentioned a couple of cases, and pointed me to *books* on open source development where such stuff is discussed.  Not surprisingly, it is quite a common occurrence.
 
 Chapter 6 of the first link, from 102 on ("Difficult People"), is
 particularly relevant.
