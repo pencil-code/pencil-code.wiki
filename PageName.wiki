@@ -1,6 +1,4 @@
 #labels Phase-Implementation
-#pagename toto
-
 =Social rules?=
 
 Hi guys,
