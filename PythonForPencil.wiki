@@ -1,0 +1,7 @@
+=Doing post-processing with Python=
+
+I wrote a short introduction for using Python for the post-processing of Pencil Code runs. See the link below for more details:
+
+[http://www.nordita.org/~brandenb/teach/PencilCode/python.html]
+
+Boris.
