@@ -72,3 +72,5 @@ Then, try this:
 <pre>
   svn --username=AxelBrandenburg update
 </pre>
+
+Note: if you do a check-in for the first time, and it fails, this could be because you checked out the code with http rather than https.
