@@ -51,7 +51,7 @@ pc.read_ts(filename='time_series.dat', datadir='data', double=0, print_std=0, qu
 }}}
 You can change the values by simply typing e.g.
 {{{
-pc.read_ts(quiet = 1)
+pc.read_ts(plot_data = False)
 }}}
 
 
@@ -83,9 +83,15 @@ slices, t = pc.read_slices(field = 'bb1', extension = 'xy')
 }}}
 This returns the array {{{slices}}} with indices {{{slices[nTimes,my,mx]}}} and the time array {{{t}}}.
 
-If you want to plot e.g. the x-component of the magnetic field simply type:
+If you want to plot e.g. the x-component of the magnetic field at the central plane simply type:
 {{{
-plt.imshow
+plt.imshow(zip(*var.bb[0,128,:,:]), origin = 'lower', extent = [-4,4,-4,4], interpolation = 'nearest', cmap = 'hot')
+}}}
+For a complete list of arguments of {{{plt.imshow}}} refer to its documentation.
+
+For slices you can also simply use {{{plt.imshow}}} but there is a more interactive function:
+{{{
+pc.animate_interactive(slices, t)
 }}}
 
 *Be aware:* arrays from the reading routines are ordered f[nvar,mz,my,mx], i.e. reversed to IDL. This affects reading var files and slice files.
@@ -93,8 +99,61 @@ plt.imshow
 
 == Examples ==
 
-Standard plots with any plotting library are not the prettiest ones. The same is true for Matplotlib. Here are a few pretty examples of plots where the default style is changed. You can add your commands into a script e.g. {{{plot_results.py}}} and exectue it in IPython {{{execfile('plot_results.py}}}.
+Standard plots with any plotting library are not the prettiest ones. The same is true for Matplotlib. Here are a few pretty examples of plots where the default style is changed. You can add your commands into a script e.g. {{{plot_results.py}}} and execute it in IPython {{{execfile('plot_results.py')}}}.
 
+Simple plot:
+{{{
+import pencil as pc
+import numpy as np
+import pylab as plt
+
+# read the time_series.dat
+ts = pc.read_ts(quiet = True, plot_data = False)
+
+# prepare the plot
+# set the size and margins
+width = 8
+height = 6
+plt.rc("figure.subplot", left=0.2)
+plt.rc("figure.subplot", right=0.95)
+plt.rc("figure.subplot", bottom=0.15)
+plt.rc("figure.subplot", top=0.90)
+figure = plt.figure(figsize = (width, height))
+axes = plt.subplot(111)
+
+# make the actual plot
+plt.semilogy(ts.t, ts.brms/ts.brms[0], linestyle = '-', linewidth = 2, color = 'black', label = r'$\langle\bar{B}\rangle/\langle\bar{B}\rangle(0)$')
+plt.semilogy(ts.t, ts.jrms/ts.jrms[0], linestyle = '--', linewidth = 2, color = 'blue', label = r'$\langle\bar{J}\rangle/\langle\bar{J}\rangle(0)$')
+plt.semilogy(ts.t, ts.jmax/ts.jmax[0], linestyle = ':', linewidth = 2, color = 'red', label = r'$J_{\rm max}/J_{\rm max}(0)$')
+
+plt.xlabel(r'$t$', fontsize = 25)
+plt.ylabel(r'$\langle\bar{B}\rangle, \langle\bar{J}\rangle, J_{\rm max}$', fontsize = 25)
+plt.title('various quantities', fontsize = 25, family = 'serif')
+
+# legend
+plt.legend(loc = 1, shadow = False, fancybox = False, numpoints = 1)
+leg = plt.gca().get_legend()
+# change the font size of the legend
+ltext = leg.get_texts() # all the text.Text instance in the legend
+for k in range(len(ltext)):
+    legLine = ltext[k]
+    legLine.set_fontsize(25)
+frame = leg.get_frame()
+frame.set_facecolor('1.0')
+leg.draw_frame(False)
+
+# make plot pretty
+plt.xticks(fontsize=20, family = 'serif')
+plt.yticks(fontsize=20, family = 'serif')
+axes.tick_params(axis = 'both', which = 'major', length = 8)
+axes.tick_params(axis = 'both', which = 'minor', length = 4)
+
+# create an offset between the xylabels and the axes
+for label in axes.xaxis.get_ticklabels():
+    label.set_position((0,-0.03))
+for label in axes.yaxis.get_ticklabels():
+    label.set_position((-0.03,0))
+}}}
 
 == Further Reading (strongly recommended) ==
 
