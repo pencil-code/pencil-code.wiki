@@ -59,7 +59,7 @@ pc.read_ts(quiet = 1)
 
 Reading the time series file is very easy. Simply type
 {{{
-ts = pc.readts()
+ts = pc.read_ts()
 }}}
 and python plots parts of the time sieries and stores the data in the variable {{{ts}}}. The physical quantities are members of the object {{{ts}}} and can be accessed accordingly, e.g. {{{ts.t, ts.emag}}}. To check which other variables are stored simply do the tab auto completion {{{ts. <TAB>}}}.
 
@@ -70,7 +70,23 @@ plt.plot(ts.t, ts.emag)
 The standard plots are not perfect and need a little polishing. See further down about making pretty plots.
 
 
-== Reading and Plotting VAR-files ==
+== Reading and Plotting VAR-files and slice files ==
+
+Read var files:
+{{{
+var = pc.read_var(magic = 'bb')
+}}}
+
+Read slice files:
+{{{
+slices, t = pc.read_slices(field = 'bb1', extension = 'xy')
+}}}
+This returns the array {{{slices}}} with indices {{{slices[nTimes,my,mx]}}} and the time array {{{t}}}.
+
+If you want to plot e.g. the x-component of the magnetic field simply type:
+{{{
+plt.imshow
+}}}
 
 *Be aware:* arrays from the reading routines are ordered f[nvar,mz,my,mx], i.e. reversed to IDL. This affects reading var files and slice files.
 
