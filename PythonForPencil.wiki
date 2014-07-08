@@ -5,9 +5,9 @@
 For modern operating systems, Python is generally installed together with the system. If not it can be installed via your preferred package manager or downloaded from the website https://www.python.org/. For convenience, I strongly recommend to also install IPython, which is a more convenient console for python. You will also need the numpy, matplotlib and tk library.
 
 In order for python to find the Pencil Code commands you will have to add to your .bashrc:
-
+<verbatim class="bash">
 export PYTHONPATH=$PENCIL_HOME/python
-
+</verbatim>
 
 == Doing post-processing with Python ==
 
