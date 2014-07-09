@@ -65,7 +65,11 @@ del os, atexit, readline, rlcompleter, save_history, historyPath
 
 plt.ion()
 }}}
-create the file {{{~/.pythonhistory}}} and add to your {{{~/.bashrc}}}: {{{export PYTHONSTARTUP=~/.pythonrc}}}
+create the file {{{~/.pythonhistory}}} and add to your {{{~/.bashrc}}}:
+{{{
+export PYTHONSTARTUP=~/.pythonrc
+}}}
+
 
 == Pencil Code Commands in General ==
 
@@ -109,9 +113,13 @@ Plot the data with the matplotlib commands:
 plt.plot(ts.t, ts.emag)
 }}}
 The standard plots are not perfect and need a little polishing. See further down about making pretty plots.
+You can save the plot into a file using the GUI or with
+{{{
+plt.savefig('plot.eps')
+}}}
 
 
-== Reading and Plotting VAR-files and slice files ==
+== Reading and Plotting VAR files and slice files ==
 
 Read var files:
 {{{
@@ -140,7 +148,7 @@ pc.animate_interactive(slices, t)
 
 == Examples ==
 
-Standard plots with any plotting library are not the prettiest ones. The same is true for Matplotlib. Here are a few pretty examples of plots where the default style is changed. You can add your commands into a script e.g. {{{plot_results.py}}} and execute it in IPython {{{execfile('plot_results.py')}}}.
+Standard plots with any plotting library are not the prettiest ones. The same is true for Matplotlib. Here are a few pretty examples of plots where the default style is changed. You can add your commands into a script e.g. {{{plot_results.py}}} and execute it in IPython with {{{execfile('plot_results.py')}}}.
 
 Simple plot:
 {{{
@@ -276,7 +284,7 @@ http://docs.enthought.com/mayavi/mayavi/examples.html
 
 == Troubleshooting ==
 
-*I'm an a cluster and the library <LIBNAME> could not be loaded.* <br>
+*I'm an a cluster and the library LIBNAME could not be loaded.* <br>
 Typically system administrators don't install all the software you need. Just contact the person in charge and ask for installing it.
 
 *I'm getting complaints about a 'tk' library.* <br>
@@ -284,13 +292,16 @@ Try launchin python with
 {{{
 ipython --pylab='qt'
 }}}
-If this doesn't work or you have only access to the python konsole try in Python:
+If this doesn't work or you have only access to the python console try in Python:
 {{{
 plt.switch_backend('qt')
 }}}
-or any other backend like qtk.
+or any other backend like qtk. If you are still out of luck you can still save the plot into a file with
+{{{
+plt.savefig('plot.eps')
+}}}
 
-*There is nothing displayed when I plot something.* <br>
+*There is nothing displayed when I try plotting.* <br>
 Try:
 {{{
 plt.show()
