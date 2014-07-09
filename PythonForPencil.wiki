@@ -41,6 +41,7 @@ import atexit
 #import readline
 import rlcompleter
 
+# enables search with {{{CTR+r}}} in the history
 try:
     import readline
 except ImportError:
@@ -49,6 +50,7 @@ else:
     import rlcompleter
     readline.parse_and_bind("tab: complete")
 
+# enables command history
 historyPath = os.path.expanduser("~/.pyhistory")
 
 def save_history(historyPath=historyPath):
@@ -60,8 +62,10 @@ if os.path.exists(historyPath):
 
 atexit.register(save_history)
 del os, atexit, readline, rlcompleter, save_history, historyPath
+
+plt.ion()
 }}}
-and create the file {{{~/.pythonhistory}}}.
+create the file {{{~/.pythonhistory}}} and add to your {{{~/.bashrc}}}: {{{export PYTHONSTARTUP=~/.pythonrc}}}
 
 == Pencil Code Commands in General ==
 
@@ -265,3 +269,19 @@ http://matplotlib.org/gallery.html
 
 MayaVi: <br>
 http://docs.enthought.com/mayavi/mayavi/examples.html
+
+
+== Troubleshooting ==
+
+*I'm an a cluster and the library <LIBNAME> could not be loaded.* <br>
+Typically system administrators don't install all the software you need. Just contact the person in charge and ask for installing it.
+
+*I'm getting complaints about a 'tk' library.* <br>
+Try launchin python with {{{python --pylab='qt'}}}
+
+*There is nothing displayed when I plot something.* <br>
+Try:
+{{{
+plt.show()
+plt.draw()
+}}}
