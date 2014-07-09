@@ -33,17 +33,13 @@ matplotlib.rcParams['savefig.directory'] = ''
 In case you are on a cluster and don't have access to IPython you can edit you {{{~/.pythonrc}}}:
 {{{
 #!/usr/bin/python
-import os
-import sys
-import numpy
-import pylab as P
+import numpy as np
 import pylab as plt
 import pencil as pc
 
 import atexit
 #import readline
 import rlcompleter
-
 
 try:
     import readline
