@@ -155,22 +155,76 @@ for label in axes.yaxis.get_ticklabels():
     label.set_position((-0.03,0))
 }}}
 
+
+Simple 2d plot:
+
+{{{
+import pencil as pc
+import numpy as np
+import pylab as plt
+
+# read the slices
+slices, t = pc.read_slices(field = 'bb1', extension = 'xy')
+
+# read the grid size
+grid = pc.read_grid()
+x0 = grid.x[3]
+x1 = grid.x[-4]
+y0 = grid.y[3]
+y1 = grid.y[-4]
+
+# prepare the plot
+# set the size and margins
+width = 8
+height = 6
+plt.rc("figure.subplot", left=0.15)
+plt.rc("figure.subplot", right=0.95)
+plt.rc("figure.subplot", bottom=0.15)
+plt.rc("figure.subplot", top=0.95)
+figure = plt.figure(figsize = (width, height))
+axes = plt.subplot(111)
+
+# make the actual plot
+plt.imshow(zip(*slices[0,:,:]), origin = 'lower', interpolation = 'nearest', cmap = 'hot', extent = [x0, x1, y0, y1])
+plt.xlabel(r'$x$', fontsize = 25)
+plt.ylabel(r'$y$', fontsize = 25)
+
+# colorbar
+cb = plt.colorbar()
+cb.set_label(r'$B_{x}(x,y,z=0)$', fontsize = 25)
+cbytick_obj = plt.getp(cb.ax.axes, 'yticklabels')
+plt.setp(cbytick_obj, fontsize = 15, family = 'serif')
+
+# make plot pretty
+plt.xticks(fontsize=20, family = 'serif')
+plt.yticks(fontsize=20, family = 'serif')
+axes.tick_params(axis = 'both', which = 'major', length = 8)
+axes.tick_params(axis = 'both', which = 'minor', length = 4)
+
+# create an offset between the xylabels and the axes
+for label in axes.xaxis.get_ticklabels():
+    label.set_position((0,-0.03))
+for label in axes.yaxis.get_ticklabels():
+    label.set_position((-0.03,0))
+}}}
+
+
 == Further Reading (strongly recommended) ==
 
-Bori's short introduction about post-processing of Pencil Code runs:
+Bori's short introduction about post-processing of Pencil Code runs: <br>
 [http://www.nordita.org/~brandenb/teach/PencilCode/python.html]
 
-Boris' 2008 talk at the Pencil Code user meeting:
+Boris' 2008 talk at the Pencil Code user meeting: <br>
 http://www.ast.obs-mip.fr/users/dintrans/Talks/talk_pcmeeting08_19aug08.pdf
 
-Python tutorial:
+Python tutorial: <br>
 https://docs.python.org/2/tutorial/
 
-NumPy/SciPy tutorial:
+NumPy/SciPy tutorial: <br>
 http://wiki.scipy.org/Tentative_NumPy_Tutorial
 
-Matplotlib gallery:
+Matplotlib gallery: <br>
 http://matplotlib.org/gallery.html
 
-MayaVi:
+MayaVi: <br>
 http://docs.enthought.com/mayavi/mayavi/examples.html
