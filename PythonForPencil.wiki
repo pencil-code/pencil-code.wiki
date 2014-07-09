@@ -261,6 +261,9 @@ http://www.ast.obs-mip.fr/users/dintrans/Talks/talk_pcmeeting08_19aug08.pdf
 Python tutorial: <br>
 https://docs.python.org/2/tutorial/
 
+IPython reference: <br>
+http://ipython.org/ipython-doc/2/interactive/reference.html
+
 NumPy/SciPy tutorial: <br>
 http://wiki.scipy.org/Tentative_NumPy_Tutorial
 
@@ -277,7 +280,15 @@ http://docs.enthought.com/mayavi/mayavi/examples.html
 Typically system administrators don't install all the software you need. Just contact the person in charge and ask for installing it.
 
 *I'm getting complaints about a 'tk' library.* <br>
-Try launchin python with {{{python --pylab='qt'}}}
+Try launchin python with
+{{{
+ipython --pylab='qt'
+}}}
+If this doesn't work or you have only access to the python konsole try in Python:
+{{{
+plt.switch_backend('qt')
+}}}
+or any other backend like qtk.
 
 *There is nothing displayed when I plot something.* <br>
 Try:
