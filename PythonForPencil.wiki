@@ -4,6 +4,8 @@
 
 For modern operating systems, Python is generally installed together with the system. If not, it can be installed via your preferred package manager or downloaded from the website https://www.python.org/. For convenience, I strongly recommend to also install IPython, which is a more convenient console for python. You will also need the numpy, matplotlib and tk library.
 
+=== .ipythonrc ===
+
 In order for python to find the Pencil Code commands you will have to add to your .bashrc:
 {{{
 export PYTHONPATH=$PENCIL_HOME/python
@@ -26,6 +28,45 @@ plt.ion()
 matplotlib.rcParams['savefig.directory'] = ''
 }}}
 
+=== .pythonrc ===
+
+In case you are on a cluster and don't have access to IPython you can edit you {{{~/.pythonrc}}}:
+{{{
+#!/usr/bin/python
+import os
+import sys
+import numpy
+import pylab as P
+import pylab as plt
+import pencil as pc
+
+import atexit
+#import readline
+import rlcompleter
+
+
+try:
+    import readline
+except ImportError:
+    print "Module readline not available."
+else:
+    import rlcompleter
+    readline.parse_and_bind("tab: complete")
+
+historyPath = os.path.expanduser("~/.pyhistory")
+
+def save_history(historyPath=historyPath):
+    import readline
+    readline.write_history_file(historyPath)
+
+if os.path.exists(historyPath):
+    readline.read_history_file(historyPath)
+
+atexit.register(save_history)
+del os, atexit, readline, rlcompleter, save_history, historyPath
+}}}
+and create the file {{{~/.pythonhistory}}}.
+
 == Pencil Code Commands in General ==
 
 For a list of all Pencil Code commands start IPython and type {{{pc. <TAB>}}} (as with auto completion). To access the help of any command just type the command followed by a '?' (no spaces), e.g.:
@@ -43,7 +84,7 @@ a.shape = (3,mz,my,mx)
 
 The reading routines return an object with the data. To store it into a user defined variable type e.g.
 {{{
-ts = pc.readts()
+ts = pc.read_ts()
 }}}
 Most commands take some arguments. For most of them there is a default value, e.g.
 {{{
@@ -89,7 +130,7 @@ plt.imshow(zip(*var.bb[0,128,:,:]), origin = 'lower', extent = [-4,4,-4,4], inte
 }}}
 For a complete list of arguments of {{{plt.imshow}}} refer to its documentation.
 
-For slices you can also simply use {{{plt.imshow}}} but there is a more interactive function:
+For a more interactive function plot use:
 {{{
 pc.animate_interactive(slices, t)
 }}}
