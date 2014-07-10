@@ -4,17 +4,18 @@
 
 For modern operating systems, Python is generally installed together with the system. If not, it can be installed via your preferred package manager or downloaded from the website https://www.python.org/. For convenience, I strongly recommend to also install IPython, which is a more convenient console for python. You will also need the numpy, matplotlib and tk library.
 
-=== .ipythonrc ===
-
 In order for python to find the Pencil Code commands you will have to add to your .bashrc:
 {{{
 export PYTHONPATH=$PENCIL_HOME/python
 }}}
-Optionally you should modify your {{{.ipython/ipythonrc}}} (create it if it doesn't exist) and add:
+
+=== ipythonrc ===
+
+If you use IPython, for convenience, you should modify your {{{~/.ipython/ipythonrc}}} (create it if it doesn't exist) and add:
 {{{
 import_all pencil
 }}}
-Additional, add to your {{{.ipython/profile_default/startup/init.py }}} the following lines:
+Additional, add to your {{{~/.ipython/profile_default/startup/init.py }}} the following lines:
 {{{
 import numpy as np
 import pylab as plt
@@ -41,7 +42,7 @@ import atexit
 #import readline
 import rlcompleter
 
-# enables search with {{{CTR+r}}} in the history
+# enables search with CTR+r in the history
 try:
     import readline
 except ImportError:
@@ -85,8 +86,9 @@ take dot product of two pencil-code vectors a & b with shabe
 
 a.shape = (3,mz,my,mx)
 }}}
+You can also use {{{help(pc.dot)}}} for a more complete documentation of the command.
 
-The reading routines return an object with the data. To store it into a user defined variable type e.g.
+There are various reading routines for the Pencil Code data. All of them return an object with the data. To store the data into a user defined variable type e.g.
 {{{
 ts = pc.read_ts()
 }}}
@@ -106,7 +108,7 @@ Reading the time series file is very easy. Simply type
 {{{
 ts = pc.read_ts()
 }}}
-and python plots parts of the time sieries and stores the data in the variable {{{ts}}}. The physical quantities are members of the object {{{ts}}} and can be accessed accordingly, e.g. {{{ts.t, ts.emag}}}. To check which other variables are stored simply do the tab auto completion {{{ts. <TAB>}}}.
+and python plots parts of the time series and stores the data in the variable {{{ts}}}. The physical quantities are members of the object {{{ts}}} and can be accessed accordingly, e.g. {{{ts.t, ts.emag}}}. To check which other variables are stored simply do the tab auto completion {{{ts. <TAB>}}}.
 
 Plot the data with the matplotlib commands:
 {{{
@@ -123,7 +125,7 @@ plt.savefig('plot.eps')
 
 Read var files:
 {{{
-var = pc.read_var(magic = 'bb')
+var = pc.read_var()
 }}}
 
 Read slice files:
