@@ -58,6 +58,26 @@ We describe here the Pencil Code coding style and best practice to write code in
  * hiding implementation details to the greatest extent?
  * written in respect to the problem solution and not in terms of programming-language requirements?
 
+== FORTRAN formatting ==
+ * use the Fortran95 language standard (F95)
+ * use spaces for indentation, two spaces represent one indentation level
+ * use spaces for formatting of tabular data or comments
+ * no spaces at the end of a line
+ * one empty line is enough to split code blocks
+ * two empty lines can be used to split distinct parts of code
+ * in-code comments should be indented together with the code
+ * block-like comments (e.g. function headers) start at the beginning of a line
+ * use spaces around operators, where applicable
+ * line-breaks are required after 130 characters (F95)
+ * line-breaks can be used to significantly improved readability of long code lines
+
+== Typical rule-breaker and its solution ==
+ * `goto` => implement a loop or an if-else-construct
+ * `entry` => implement an interface or split into distinct subroutines
+ * hard-coded file units => use a named constant
+ * hard-coded string length => use pre-defined global constants
+ * `format` statement => put format string in each `write` statement
+
 == Recommended further reading ==
  * Kernighan, Brian, Plauger. "The Elements of Programming Style", 2nd ed., McGraw-Hill, New York, 1978
  * Kernighan, Brian, Pike. "The Practice of Programming", Addison Wesley, Reading (Massachusetts), 1999
