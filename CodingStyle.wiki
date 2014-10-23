@@ -1,0 +1,65 @@
+= Coding style checklist =
+We describe here the Pencil Code coding style and best practice to write code in form of a checklist that should applied to each of the given items. Of course, no rules can be hammered in stone and always need some reality check to ensure these rules help improving the code and not the opposite.
+
+== Is a module... ==
+ * named well in the sense that its name describes its purpose?
+ * abstract enough to form a separate module?
+ * consistent within the existing modules scheme?
+ * interface obviously revealing how the module should be used?
+ * interface abstract enough so that the module can be used without thinking about how the services are implemented?
+
+== Is a routine... ==
+ * name revealing exactly what this routine is doing?
+ * implementing only one task that is well defined?
+ * containing only code parts that would not better be put in a separate routine?
+ * interface obviously revealing how the routine should be used?
+ * interface abstract enough so that the routine can be used without thinking about how it is implemented in detail?
+
+== Is a data type... ==
+ * named well so that its name describes its content type?
+ * descriptive so that it helps to document its variable declaration?
+ * simple so that it minimizes complexity?
+ * that needs to be complex operated only through access routines (set_XY/get_XY)?
+
+== Is a variable... ==
+ * really necessary to be variable (and not a constant)?
+ * given all possible attributes (like "save", "parameter", "intent(in/out)")?
+ * not some kind of a "magic number" or "magic string" that should be converted to a named constant?
+ * not redundant and distinct to all other variables that are otherwise available?
+ * used only for the single purpose that it was intended for by its name?
+ * additionally defined and used, if the clarity of the code is significantly improved?
+
+== Is a variable name... ==
+ * chosen well so that it describes its content (i.p. not its data type)?
+ * readable and following the style "lower_case_words_connected_with_underscores"?
+ * of a boolean indicating its flag-like behavior (currently "lflag" for a flag)?
+ * of a loop counter more informative than just i, j, k, l, m, n? ([i,j] should be reserved only for general matrix and vector operations, while [l,m,n] are reserved for the m-n-loop, for handling the f-array or p-pencil indices).
+
+== Is a logical statement... ==
+ * using only simple boolean expressions?
+ * better stored it into an additional boolean variable or put into a boolean function, if it is to be reused?
+ * not using double negations? (oops!)
+
+== Is an if-else-construct... ==
+ * consisting of small blocks where both blocks are of similar size?
+ * written so that the "normal" case appears first?
+ * used to minimize complexity?
+
+== Is a loop... ==
+ * performing exactly one well-defined function, as a subroutine would?
+ * implemented using the best matching type (do/while/repeat)?
+ * nested in another loop only if necessary?
+
+== Is the code... ==
+ * representing its own logical structure?
+ * nominal path or calling sequence clear and easy to follow?
+ * organized so that related statements are grouped together?
+ * free of relatively independent code blocks that could stay in subroutines?
+ * hiding implementation details to the greatest extent?
+ * written in respect to the problem solution and not in terms of programming-language requirements?
+
+== Recommended further reading ==
+ * Kernighan, Brian, Plauger. "The Elements of Programming Style", 2nd ed., McGraw-Hill, New York, 1978
+ * Kernighan, Brian, Pike. "The Practice of Programming", Addison Wesley, Reading (Massachusetts), 1999
+ * McConnell, "Code Complete", 2nd ed., Microsoft Press, Redmont (Washington), 2004
+ * Hunt, Thomas. "The Pragmatic Programmer", Addison Wesley, Reading (Massachusetts), 1999
