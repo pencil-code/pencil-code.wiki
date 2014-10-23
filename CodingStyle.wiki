@@ -40,14 +40,14 @@ We describe here the Pencil Code coding style and best practice to write code in
  * better stored it into an additional boolean variable or put into a boolean function, if it is to be reused?
  * not using double negations? (oops!)
 
-== Is an if-else-construct... ==
+== Is an `if`-`else`-construct... ==
  * consisting of small blocks where both blocks are of similar size?
  * written so that the "normal" case appears first?
  * used to minimize complexity?
 
 == Is a loop... ==
  * performing exactly one well-defined function, as a subroutine would?
- * implemented using the best matching type (do/while/repeat)?
+ * implemented using the best matching type: `do`/`while`/`repeat`?
  * nested in another loop only if necessary?
 
 == Is the code... ==
@@ -57,6 +57,8 @@ We describe here the Pencil Code coding style and best practice to write code in
  * free of relatively independent code blocks that could stay in subroutines?
  * hiding implementation details to the greatest extent?
  * written in respect to the problem solution and not in terms of programming-language requirements?
+ * initializing all variables outside any conditional statements? (e.g. code inside `if`-`elseif`-`elseif`-constructs might never be executed!)
+ * compiling without any compiler warnings? (yes, they do have a serious background even if it is sometimes not obvious!)
 
 == Is a commit message... ==
  * not "new settings" or "some corrections" or "minor changes" or similar?
@@ -79,9 +81,9 @@ We describe here the Pencil Code coding style and best practice to write code in
  * line-breaks can be used to significantly improve readability of long code lines
 
 == Typical rule-breaker and its solution ==
- * `goto` => implement a loop or an if-else-construct
+ * `goto` => implement a loop or an `if`-`else`-construct
  * `entry` => implement an interface or split into distinct subroutines
- * `format` statement => put format string in each `write` statement
+ * `format` => put the format string inside each `write` statement
  * hard-coded file units => use a named constant
  * hard-coded string length => use pre-defined global constants
 
