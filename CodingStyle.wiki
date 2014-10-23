@@ -74,12 +74,12 @@ We describe here the Pencil Code coding style and best practice to write code in
 == Typical rule-breaker and its solution ==
  * `goto` => implement a loop or an if-else-construct
  * `entry` => implement an interface or split into distinct subroutines
+ * `format` statement => put format string in each `write` statement
  * hard-coded file units => use a named constant
  * hard-coded string length => use pre-defined global constants
- * `format` statement => put format string in each `write` statement
 
 == Recommended further reading ==
- * Kernighan, Brian, Plauger. "The Elements of Programming Style", 2nd ed., McGraw-Hill, New York, 1978
- * Kernighan, Brian, Pike. "The Practice of Programming", Addison Wesley, Reading (Massachusetts), 1999
- * McConnell, "Code Complete", 2nd ed., Microsoft Press, Redmont (Washington), 2004
- * Hunt, Thomas. "The Pragmatic Programmer", Addison Wesley, Reading (Massachusetts), 1999
+ * Kernighan, Brian, and Plauger: "The Elements of Programming Style", 2nd ed., McGraw-Hill, New York, 1978
+ * Kernighan, Brian, and Pike: "The Practice of Programming", Addison Wesley, Reading (Massachusetts), 1999
+ * McConnell: "Code Complete", 2nd ed., Microsoft Press, Redmont (Washington), 2004
+ * Hunt and Thomas: "The Pragmatic Programmer", Addison Wesley, Reading (Massachusetts), 1999
