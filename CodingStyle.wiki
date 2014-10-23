@@ -8,18 +8,18 @@ We describe here the Pencil Code coding style and best practice to write code in
  * interface obviously revealing how the module should be used?
  * interface abstract enough so that the module can be used without thinking about how the services are implemented?
 
-== Is a routine... ==
- * name revealing exactly what this routine is doing?
+== Is a subroutine... ==
+ * name revealing exactly what this subroutine is doing?
  * implementing only one task that is well defined?
- * containing only code parts that would not better be put in a separate routine?
- * interface obviously revealing how the routine should be used?
- * interface abstract enough so that the routine can be used without thinking about how it is implemented in detail?
+ * containing only code parts that would not better be put in a separate subroutine?
+ * interface obviously revealing how the subroutine should be used?
+ * interface abstract enough so that the subroutine can be used without thinking about how it is implemented in detail?
 
 == Is a data type... ==
  * named well so that its name describes its content type?
  * descriptive so that it helps to document its variable declaration?
  * simple so that it minimizes complexity?
- * that needs to be complex operated only through access routines (set_XY/get_XY)?
+ * that needs to be complex operated only through access subroutines (set_XY/get_XY)?
 
 == Is a variable... ==
  * really necessary to be variable (and not a constant)?
