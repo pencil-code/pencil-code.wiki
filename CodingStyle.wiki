@@ -58,6 +58,13 @@ We describe here the Pencil Code coding style and best practice to write code in
  * hiding implementation details to the greatest extent?
  * written in respect to the problem solution and not in terms of programming-language requirements?
 
+== Is a commit message... ==
+ * not "new settings" or "some corrections" or "minor changes" or similar?
+ * telling which code block is affected?
+ * containing all relevant major changes?
+ * informative about the consequences of previous bugs that are now fixed?
+ * giving hints what to search or where to start reading if anyone is interested in details?
+
 == FORTRAN formatting ==
  * use the Fortran95 language standard (F95)
  * use spaces for indentation, two spaces represent one indentation level
@@ -69,7 +76,7 @@ We describe here the Pencil Code coding style and best practice to write code in
  * block-like comments (e.g. function headers) start at the beginning of a line
  * use spaces around operators, where applicable
  * line-breaks are required after 130 characters (F95)
- * line-breaks can be used to significantly improved readability of long code lines
+ * line-breaks can be used to significantly improve readability of long code lines
 
 == Typical rule-breaker and its solution ==
  * `goto` => implement a loop or an if-else-construct
