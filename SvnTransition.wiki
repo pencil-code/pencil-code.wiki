@@ -74,3 +74,8 @@ Then, try this:
 </pre>
 
 Note: if you do a check-in for the first time, and it fails, this could be because you checked out the code with http rather than https.
+To fix this, type
+<pre>
+svn switch --relocate http://pencil-code.googlecode.com/svn/trunk/ https://pencil-code.googlecode.com/svn/trunk/ --username AxelBrandenburg@gmail.com
+</pre>
+You will need to do this in your pencil-code directory. You will then be asked about your authentication (which is your gmail address) and about your password (which you get from the pencil code home page under profile and settings, and you need to be logged in their page for that.
