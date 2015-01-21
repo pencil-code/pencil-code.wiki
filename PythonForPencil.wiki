@@ -262,7 +262,7 @@ for label in axes.yaxis.get_ticklabels():
 
 == Further Reading (strongly recommended) ==
 
-Bori's short introduction about post-processing of Pencil Code runs: <br>
+Boris' short introduction about post-processing of Pencil Code runs: <br>
 [http://www.nordita.org/~brandenb/teach/PencilCode/python.html]
 
 Boris' 2008 talk at the Pencil Code user meeting: <br>
