@@ -1,4 +1,10 @@
-Everybody, please change any entry that refers to you following the instructions at https://www.atlassian.com/git/tutorials/migrating-prepare. The e-mail address you specify should also be associated with your GitHub account, see https://github.com/settings/emails.
+Everybody, please change your entries so that the right hand side is
+`name <email>`, where `name` and `email` are the output of
+{{{
+$ git config user.name
+$ git config user.email
+}}}
+If those commands don't return anything or give errors, see http://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup#Your-Identity
 
 To give you an example, I changed two of my entries
 {{{
