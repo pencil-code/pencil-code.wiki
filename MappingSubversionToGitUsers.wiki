@@ -172,5 +172,5 @@ wdobler = Wolfgang Dobler <wdobler@gmail.com>
 weezy = weezy <weezy@mycompany.com>
 wladimir.lyra = Wladimir Lyra <wladimir.lyra@gmail.com>
 wladimir.lyra@gmail.com = Wladimir Lyra <wladimir.lyra@gmail.com>
-wlyra = wlyra Wladimir Lyra <wladimir.lyra@gmail.com>
+wlyra = Wladimir Lyra <wladimir.lyra@gmail.com>
 }}}
