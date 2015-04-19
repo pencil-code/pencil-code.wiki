@@ -1,22 +1,22 @@
-= Python with the Pencil Code =
+# Python with the Pencil Code
 
-== Installation ==
+## Installation
 
 For modern operating systems, Python is generally installed together with the system. If not, it can be installed via your preferred package manager or downloaded from the website https://www.python.org/. For convenience, I strongly recommend to also install IPython, which is a more convenient console for python. You will also need the numpy, matplotlib and tk library.
 
 In order for python to find the Pencil Code commands you will have to add to your .bashrc:
-{{{
+```
 export PYTHONPATH=$PENCIL_HOME/python
-}}}
+```
 
-=== ipythonrc ===
+### ipythonrc
 
-If you use IPython, for convenience, you should modify your {{{~/.ipython/ipythonrc}}} (create it if it doesn't exist) and add:
-{{{
+If you use IPython, for convenience, you should modify your `~/.ipython/ipythonrc` (create it if it doesn't exist) and add:
+```
 import_all pencil
-}}}
-Additional, add to your {{{~/.ipython/profile_default/startup/init.py }}} the following lines:
-{{{
+```
+Additional, add to your `~/.ipython/profile_default/startup/init.py ` the following lines:
+```
 import numpy as np
 import pylab as plt
 import pencil as pc
@@ -27,12 +27,12 @@ from matplotlib import rc
 plt.ion()
 
 matplotlib.rcParams['savefig.directory'] = ''
-}}}
+```
 
-=== .pythonrc ===
+### .pythonrc
 
-In case you are on a cluster and don't have access to IPython you can edit you {{{~/.pythonrc}}}:
-{{{
+In case you are on a cluster and don't have access to IPython you can edit you `~/.pythonrc`:
+```
 #!/usr/bin/python
 import numpy as np
 import pylab as plt
@@ -65,17 +65,17 @@ atexit.register(save_history)
 del os, atexit, readline, rlcompleter, save_history, historyPath
 
 plt.ion()
-}}}
-create the file {{{~/.pythonhistory}}} and add to your {{{~/.bashrc}}}:
-{{{
+```
+create the file `~/.pythonhistory` and add to your `~/.bashrc`:
+```
 export PYTHONSTARTUP=~/.pythonrc
-}}}
+```
 
 
-== Pencil Code Commands in General ==
+## Pencil Code Commands in General
 
-For a list of all Pencil Code commands start IPython and type {{{pc. <TAB>}}} (as with auto completion). To access the help of any command just type the command followed by a '?' (no spaces), e.g.:
-{{{
+For a list of all Pencil Code commands start IPython and type `pc. <TAB>` (as with auto completion). To access the help of any command just type the command followed by a '?' (no spaces), e.g.:
+```
 In [1]: pc.dot?
 Type:       function
 String Form:<function dot at 0x7f9d96cb0cf8>
@@ -85,75 +85,75 @@ Docstring:
 take dot product of two pencil-code vectors a & b with shabe
 
 a.shape = (3,mz,my,mx)
-}}}
-You can also use {{{help(pc.dot)}}} for a more complete documentation of the command.
+```
+You can also use `help(pc.dot)` for a more complete documentation of the command.
 
 There are various reading routines for the Pencil Code data. All of them return an object with the data. To store the data into a user defined variable type e.g.
-{{{
+```
 ts = pc.read_ts()
-}}}
+```
 Most commands take some arguments. For most of them there is a default value, e.g.
-{{{
+```
 pc.read_ts(filename='time_series.dat', datadir='data', double=0, print_std=0, quiet=0, plot_data=True, comment_char='#')
-}}}
+```
 You can change the values by simply typing e.g.
-{{{
+```
 pc.read_ts(plot_data = False)
-}}}
+```
 
 
-== Reading and Plotting Time Series ==
+## Reading and Plotting Time Series
 
 Reading the time series file is very easy. Simply type
-{{{
+```
 ts = pc.read_ts()
-}}}
-and python plots parts of the time series and stores the data in the variable {{{ts}}}. The physical quantities are members of the object {{{ts}}} and can be accessed accordingly, e.g. {{{ts.t, ts.emag}}}. To check which other variables are stored simply do the tab auto completion {{{ts. <TAB>}}}.
+```
+and python plots parts of the time series and stores the data in the variable `ts`. The physical quantities are members of the object `ts` and can be accessed accordingly, e.g. `ts.t, ts.emag`. To check which other variables are stored simply do the tab auto completion `ts. <TAB>`.
 
 Plot the data with the matplotlib commands:
-{{{
+```
 plt.plot(ts.t, ts.emag)
-}}}
+```
 The standard plots are not perfect and need a little polishing. See further down about making pretty plots.
 You can save the plot into a file using the GUI or with
-{{{
+```
 plt.savefig('plot.eps')
-}}}
+```
 
 
-== Reading and Plotting VAR files and slice files ==
+## Reading and Plotting VAR files and slice files
 
 Read var files:
-{{{
+```
 var = pc.read_var()
-}}}
+```
 
 Read slice files:
-{{{
+```
 slices, t = pc.read_slices(field = 'bb1', extension = 'xy')
-}}}
-This returns the array {{{slices}}} with indices {{{slices[nTimes,my,mx]}}} and the time array {{{t}}}.
+```
+This returns the array `slices` with indices `slices[nTimes,my,mx]` and the time array `t`.
 
 If you want to plot e.g. the x-component of the magnetic field at the central plane simply type:
-{{{
+```
 plt.imshow(zip(*var.bb[0,128,:,:]), origin = 'lower', extent = [-4,4,-4,4], interpolation = 'nearest', cmap = 'hot')
-}}}
-For a complete list of arguments of {{{plt.imshow}}} refer to its documentation.
+```
+For a complete list of arguments of `plt.imshow` refer to its documentation.
 
 For a more interactive function plot use:
-{{{
+```
 pc.animate_interactive(slices, t)
-}}}
+```
 
-*Be aware:* arrays from the reading routines are ordered f[nvar,mz,my,mx], i.e. reversed to IDL. This affects reading var files and slice files.
+**Be aware:** arrays from the reading routines are ordered f[nvar,mz,my,mx], i.e. reversed to IDL. This affects reading var files and slice files.
 
 
-== Examples ==
+## Examples
 
-Standard plots with any plotting library are not the prettiest ones. The same is true for Matplotlib. Here are a few pretty examples of plots where the default style is changed. You can add your commands into a script e.g. {{{plot_results.py}}} and execute it in IPython with {{{execfile('plot_results.py')}}}.
+Standard plots with any plotting library are not the prettiest ones. The same is true for Matplotlib. Here are a few pretty examples of plots where the default style is changed. You can add your commands into a script e.g. `plot_results.py` and execute it in IPython with `execfile('plot_results.py')`.
 
 Simple plot:
-{{{
+```
 import pencil as pc
 import numpy as np
 import pylab as plt
@@ -204,12 +204,12 @@ for label in axes.xaxis.get_ticklabels():
     label.set_position((0,-0.03))
 for label in axes.yaxis.get_ticklabels():
     label.set_position((-0.03,0))
-}}}
+```
 
 
 Simple 2d plot:
 
-{{{
+```
 import pencil as pc
 import numpy as np
 import pylab as plt
@@ -257,55 +257,51 @@ for label in axes.xaxis.get_ticklabels():
     label.set_position((0,-0.03))
 for label in axes.yaxis.get_ticklabels():
     label.set_position((-0.03,0))
-}}}
+```
 
 
-== Further Reading (strongly recommended) ==
+## Further Reading (strongly recommended)
 
 Boris' short introduction about post-processing of Pencil Code runs: <br>
-[http://www.nordita.org/~brandenb/teach/PencilCode/python.html]
+<a href='http://www.nordita.org/~brandenb/teach/PencilCode/python.html'>http://www.nordita.org/~brandenb/teach/PencilCode/python.html</a>
 
 Boris' 2008 talk at the Pencil Code user meeting: <br>
-http://www.ast.obs-mip.fr/users/dintrans/Talks/talk_pcmeeting08_19aug08.pdf
+<a href='http://www.ast.obs-mip.fr/users/dintrans/Talks/talk_pcmeeting08_19aug08.pdf'>http://www.ast.obs-mip.fr/users/dintrans/Talks/talk_pcmeeting08_19aug08.pdf</a>
 
 Python tutorial: <br>
-https://docs.python.org/2/tutorial/
+<a href='https://docs.python.org/2/tutorial/'>https://docs.python.org/2/tutorial/</a>
 
 IPython reference: <br>
-http://ipython.org/ipython-doc/2/interactive/reference.html
+<a href='http://ipython.org/ipython-doc/2/interactive/reference.html'>http://ipython.org/ipython-doc/2/interactive/reference.html</a>
 
 NumPy/SciPy tutorial: <br>
-http://wiki.scipy.org/Tentative_NumPy_Tutorial
+<a href='http://wiki.scipy.org/Tentative_NumPy_Tutorial'>http://wiki.scipy.org/Tentative_NumPy_Tutorial</a>
 
 Matplotlib gallery: <br>
-http://matplotlib.org/gallery.html
+<a href='http://matplotlib.org/gallery.html'>http://matplotlib.org/gallery.html</a>
 
 MayaVi: <br>
-http://docs.enthought.com/mayavi/mayavi/examples.html
+<a href='http://docs.enthought.com/mayavi/mayavi/examples.html'>http://docs.enthought.com/mayavi/mayavi/examples.html</a>
 
 
-== Troubleshooting ==
+<h2>Troubleshooting</h2>
 
-*I'm an a cluster and the library LIBNAME could not be loaded.* <br>
-Typically system administrators don't install all the software you need. Just contact the person in charge and ask for installing it.
+<b>I'm an a cluster and the library LIBNAME could not be loaded.</b> <br>
+Typically system administrators don't install all the software you need. Just contact the person in charge and ask for installing it.<br>
+<br>
+<b>I'm getting complaints about a 'tk' library.</b> <br>
+Try launchin python with<br>
+<pre><code>ipython --pylab='qt'<br>
+</code></pre>
+If this doesn't work or you have only access to the python console try in Python:<br>
+<pre><code>plt.switch_backend('qt')<br>
+</code></pre>
+or any other backend like qtk. If you are still out of luck you can still save the plot into a file with<br>
+<pre><code>plt.savefig('plot.eps')<br>
+</code></pre>
 
-*I'm getting complaints about a 'tk' library.* <br>
-Try launchin python with
-{{{
-ipython --pylab='qt'
-}}}
-If this doesn't work or you have only access to the python console try in Python:
-{{{
-plt.switch_backend('qt')
-}}}
-or any other backend like qtk. If you are still out of luck you can still save the plot into a file with
-{{{
-plt.savefig('plot.eps')
-}}}
-
-*There is nothing displayed when I try plotting.* <br>
-Try:
-{{{
-plt.show()
-plt.draw()
-}}}
+<b>There is nothing displayed when I try plotting.</b> <br>
+Try:<br>
+<pre><code>plt.show()<br>
+plt.draw()<br>
+</code></pre>

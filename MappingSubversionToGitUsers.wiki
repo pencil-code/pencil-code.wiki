@@ -1,1 +1,0 @@
-The file for mapping users is now committed under ${PENCIL_HOME}/license/authors.txt
