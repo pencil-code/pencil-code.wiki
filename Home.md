@@ -6,7 +6,7 @@ Commit rights for the Pencil Code are given out quite liberally, but they come w
 - only commit code that is meaningful and necessary
 - avoid committing code that breaks any of the auto tests
 - discuss major changes with other developers first (e.g. at the pencil-code-discuss mailing list)
-- follow the existing [[CodingStyle|coding style guide|]]
+- follow the existing [[coding style guide|CodingStyle]]
 
 When developing the Pencil Code, we often communicate via commit messages. A typical example is
 ```
