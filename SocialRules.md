@@ -14,7 +14,7 @@ http://artofcommunityonline.org/
 Wlad.
 
 
-# Successful electronic communication
+# Good electronic communication
 For an electronic discussion, there is no such thing as a meta-level of information transfer. Therefore, every good electronic communicator just stays with the facts. And _if_ an interpretation needs to be done, one chooses the interpretation that assumes _best_ motives of your opponent.
 Only then, one has a chance to understand the opponent right.
 And without understanding an opponent _fully_, one has no right to answer.
