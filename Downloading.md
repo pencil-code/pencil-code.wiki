@@ -1,14 +1,12 @@
 # First time checking out the code
 
-As an example, e.g. if you google account name is LizCole, and if you are
-registered as a Pencil Code user, you'd say
+You can clone the GIT repository in read-only state with this command:
 
-<pre>
-svn checkout https://pencil-code.googlecode.com/svn/trunk/ pencil-code --username LizMCole<br>
-</pre>
+<pre>git clone http://github.com/pencil-code/pencil-code.git</pre>
 
-As password you use the one generated for you when  you go to
-Profile -->Settings.
+If you are a registered Pencil Code user and have a github account, you may enter your login details after issuing this command to get read-write access:
+
+<pre>git clone https://github.com/pencil-code/pencil-code.git</pre>
 
 # Quick start quide
 
