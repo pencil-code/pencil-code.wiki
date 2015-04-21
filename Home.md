@@ -1,31 +1,14 @@
 The Pencil Code is primarily designed to deal with weakly compressible turbulent flows, which is why we use high-order first and second derivatives. To achieve good parallelization, we use explicit (as opposed to compact) finite differences. Typical scientific targets include driven MHD turbulence in a periodic box, convection in a slab with non-periodic upper and lower boundaries, a convective star embedded in a fully nonperiodic box, accretion disc turbulence in the shearing sheet approximation, self-gravity, non-local radiation transfer, dust particle evolution with feedback on the gas, etc. A range of artificial viscosity and diffusion schemes can be invoked to deal with supersonic flows. For direct simulations regular viscosity and diffusion is being used.
 
-The code is written in well-commented Fortran90.
-
-For a more detailed description and a full introduction see the manual.pdf
-file (see under links on the left).
-
-Remember to sign up for the Pencil Code User Meeting (see link on the left)!
-
-
-Please note, we recommend that you use SVN to obtain and update the Pencil-Code. Make sure that SVN is up to date. 
-
-If you just want to check out the latest version of the code use: 
-```sh
-svn checkout https://github.com/pencil-code/pencil-code/trunk pencil-code
-```
-If you have a GitHub username NAME and were given write access to the Pencil Code repository use: 
-```
-svn checkout https://github.com/pencil-code/pencil-code/trunk pencil-code --username NAME
-```
-This will also allow you to submit changes to the code. 
+Please find [more details on our website](http://pencil-code.nordita.org/).
 
 Commit rights for the Pencil Code are given out quite liberally, but they come with responsibility:
 - only commit code that is meaningful and necessary
 - avoid committing code that breaks any of the auto tests
 - discuss major changes with other developers first (e.g. at the pencil-code-discuss mailing list)
+- follow the existing [[CodingStyle|coding style guide|]]
 
-When developing the Pencil Code, we often communicate via SVN commit messages. A typical example is
+When developing the Pencil Code, we often communicate via commit messages. A typical example is
 ```
 Fixed a bug in hydro.do_something().
 @Paul, you wrote the original subroutine, can you check whether my
