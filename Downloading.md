@@ -1,12 +1,16 @@
 # First time checking out the code
 
-You can clone the GIT repository in read-only state with this command:
+If you just want to check out the latest version of the code use:
+```sh
+svn checkout https://github.com/pencil-code/pencil-code/trunk pencil-code
+```
 
-<pre>git clone http://github.com/pencil-code/pencil-code.git</pre>
+If you have a GitHub username NAME and were given write access to the Pencil Code repository use:
+```sh
+svn checkout https://github.com/pencil-code/pencil-code/trunk pencil-code --username NAME
+```
 
-If you are a registered Pencil Code user and have a github account, you may enter your login details after issuing this command to get read-write access:
-
-<pre>git clone https://github.com/pencil-code/pencil-code.git</pre>
+If you wish to use Git instead of SVN, follow the [first time Git setup](http://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup) and make sure that `git config --global user.email` returns an e-mail address registered with your GitHub account.
 
 # Quick start quide
 
