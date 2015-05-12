@@ -268,7 +268,7 @@ Boris' short introduction about post-processing of Pencil Code runs:
 http://www.nordita.org/~brandenb/teach/PencilCode/python.html
 
 Boris' 2008 talk at the Pencil Code user meeting:  
-http://www.ast.obs-mip.fr/users/dintrans/Talks/talk_pcmeeting08_19aug08.pdf
+http://userpages.irap.omp.eu/~bdintrans/tmp/talk_pcmeeting08_19aug08.pdf
 
 Python tutorial:  
 https://docs.python.org/2/tutorial/
