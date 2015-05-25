@@ -54,7 +54,7 @@ def complex(real, imag = 0.0):
 Paragraphs inside a block comment are separated by a line containing a single # .
 
 ### Docstrings
-* Always use docstrings for functions which can be accessed by the user.
+Always use docstrings for functions which can be accessed by the user.
 <pre>
 def complex(real=0.0, imag=0.0):
         """Form a complex number.
@@ -66,13 +66,13 @@ def complex(real=0.0, imag=0.0):
 </pre>
 
 ### Naming Convention
-* module_name, package_name, ClassName, method_name, ExceptionName, function_name, GLOBAL_CONSTANT_NAME, global_var_name, instance_var_name, function_parameter_name, local_var_name
+module_name, package_name, ClassName, method_name, ExceptionName, function_name, GLOBAL_CONSTANT_NAME, global_var_name, instance_var_name, function_parameter_name, local_var_name
 
 ### pylint
-* Run pylint over your code. pylint is a tool for finding bugs and style problems in Python source code. It finds problems that are typically caught by a compiler for less dynamic languages like C and C++.
+Run pylint over your code. pylint is a tool for finding bugs and style problems in Python source code. It finds problems that are typically caught by a compiler for less dynamic languages like C and C++.
 
 ### Default Function Arguments
-* Do not use mutable objects as default values in the function or method definition. <br>
+Do not use mutable objects as default values in the function or method definition. <br>
 **Yes**:
 <pre>
 def foo(a, b=None):
@@ -80,6 +80,9 @@ def foo(a, b=None):
             b = []
 </pre>
 **No**: `def foo(a, b=[]):`
+
+### Private Methods
+Python does not know any private methods or class member. In order to somewhat hide such methods use two underscores in the function definition: `def __magicAttributes(self, param):`.
 
 ### Others
 * Use `''.startswith()` and `''.endswith()` instead of string slicing to check for prefixes or suffixes.
@@ -100,6 +103,29 @@ if not len(seq)
 * Don't compare boolean values to True or False using == . <br>
 **Yes**:   `if greeting:` <br>
 **No**:    `if greeting == True:`
+
+
+## Pencil Code Specific Style
+
+### Objects
+Use objects as much as possible. When you write a function try to embed it into a class as __init__ function which should return the desired result. This has the advanteage of adding methods to the returned object which can modify the data.
+
+### File Headers
+Start each file with the file ID, main authors' names and a short description of the routines.
+<pre>
+# var.py
+#
+# Read VAR files. Based on the read_var.pro IDL script.
+#
+# NB: the f array returned is C-ordered: f[nvar,nz,ny,nx]
+#     NOT Fortran as in Pencil (& IDL):  f[nx,ny,nz,nvar]
+#
+# Author: J. Oishi (joishi@amnh.org).
+</pre>
+
+### Import Libraries
+* Import numpy as _np_ instead of _N_.
+
 
 ## Further Reading
 https://www.python.org/dev/peps/pep-0008/#tabs-or-spaces
