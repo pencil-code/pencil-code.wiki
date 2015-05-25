@@ -93,3 +93,4 @@ if not len(seq)
 
 ## Further Reading
 https://www.python.org/dev/peps/pep-0008/#tabs-or-spaces
+https://google-styleguide.googlecode.com/svn/trunk/pyguide.html
