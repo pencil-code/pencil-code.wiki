@@ -1,0 +1,95 @@
+# Python Coding Style
+
+Good coding style greatly improves the readability of the code. Similar to the guidelines for the Fortran routines, it is strongly recommended to follow some basic style rules for the python routines. Some of them are related to general python coding which should be followed for every routine, while others are more Pencil Code specific.
+
+## General Style Guide for Python
+These are some recommendations extracted from [PEP 008](https://www.python.org/dev/peps/pep-0008/).
+
+### Indentation and Spaces
+* Use 4 spaces per indentation level.
+* Use hanging indent for function calls over multiple lines:
+<pre>
+# Aligned with opening delimiter.
+foo = long_function_name(var_one, var_two,
+                             var_three, var_four)
+</pre>
+* Surround top-level function and class definitions with two blank lines.
+* Wildcard imports ( from <module> import * ) should be avoided, as they make it unclear which names are present in the namespace, confusing both readers and many automated tools. 
+* More than one space around an assignment (or other) operator to align it with another should be avoided. <br>
+**No**:
+<pre>
+x             = 1
+y             = 2
+long_variable = 3
+</pre>
+* Always surround these binary operators with a single space on either side: assignment ( = ), augmented assignment ( += , -= etc.), comparisons ( == , < , > , != , <> , <= , >= , in , not in , is , is not ), Booleans ( and , or , not ).
+* If operators with different priorities are used, consider adding whitespace around the operators with the lowest priority(ies). <br>
+**Yes**:
+<pre>
+i = i + 1
+submitted += 1
+x = x\*2 - 1
+</pre>
+**No**:
+<pre>
+i=i+1
+submitted +=1
+x = x * 2 - 1
+</pre>
+* Don't use spaces around the = sign when used to indicate a keyword argument or a default parameter value. <br>
+**Yes**:
+<pre>
+def complex(real, imag=0.0):
+        return magic(r=real, i=imag)
+</pre>
+**No**:
+<pre>
+def complex(real, imag = 0.0):
+        return magic(r = real, i = imag)
+</pre>
+
+### Comments
+* Comments should be complete sentences. 
+* Block comments generally apply to some (or all) code that follows them, and are indented to the same level as that code. Each line of a block comment starts with a # and a single space (unless it is indented text inside the comment).
+Paragraphs inside a block comment are separated by a line containing a single # .
+
+### Docstrings
+* Always use docstrings for functions which can be accessed by the user.
+<pre>
+def complex(real=0.0, imag=0.0):
+        """Form a complex number.
+
+        Keyword arguments:
+        real -- the real part (default 0.0)
+        imag -- the imaginary part (default 0.0)
+        """
+</pre>
+
+### Naming Convention
+* In line with the Fortran routines use lower_case_with_underscores for variable names.
+* Class names should normally use the CapWords convention.
+* Function names should be lowercase, with words separated by underscores as necessary to improve readability.
+
+### Others
+* Use `''.startswith()` and `''.endswith()` instead of string slicing to check for prefixes or suffixes.
+startswith() and endswith() are cleaner and less error prone. For example: <br>
+**Yes**: `if foo.startswith('bar'):` <br>
+**No**:  `if foo[:3] == 'bar':`
+* For sequences, (strings, lists, tuples), use the fact that empty sequences are false. <br>
+**Yes**:
+<pre>
+if not seq:
+if seq:
+</pre>
+**No**:
+<pre>
+if len(seq)
+if not len(seq)
+</pre>
+* Don't compare boolean values to True or False using == . <br>
+**Yes**:   `if greeting:` <br>
+**No**:    `if greeting == True:`
+
+
+## Further Reading
+https://www.python.org/dev/peps/pep-0008/#tabs-or-spaces
