@@ -1,9 +1,9 @@
 # Python Coding Style
 
-Good coding style greatly improves the readability of the code. Similar to the guidelines for the Fortran routines, it is strongly recommended to follow some basic style rules for the python routines. Some of them are related to general python coding which should be followed for every routine, while others are more Pencil Code specific.
+Good coding style greatly improves the readability of the code. Similar to the guidelines for the Fortran routines, it is strongly recommended to follow some basic style rules for the python routines. These are some recommendations extracted from [PEP 008](https://www.python.org/dev/peps/pep-0008/) and [Google Python Style Guide] (https://google-styleguide.googlecode.com/svn/trunk/pyguide.html).
+
 
 ## General Style Guide for Python
-These are some recommendations extracted from [PEP 008](https://www.python.org/dev/peps/pep-0008/).
 
 ### Indentation and Spaces
 * Use 4 spaces per indentation level.
@@ -66,9 +66,20 @@ def complex(real=0.0, imag=0.0):
 </pre>
 
 ### Naming Convention
-* In line with the Fortran routines use lower_case_with_underscores for variable names.
-* Class names should normally use the CapWords convention.
-* Function names should be lowercase, with words separated by underscores as necessary to improve readability.
+* module_name, package_name, ClassName, method_name, ExceptionName, function_name, GLOBAL_CONSTANT_NAME, global_var_name, instance_var_name, function_parameter_name, local_var_name
+
+### pylint
+* Run pylint over your code. pylint is a tool for finding bugs and style problems in Python source code. It finds problems that are typically caught by a compiler for less dynamic languages like C and C++.
+
+### Default Function Arguments
+* Do not use mutable objects as default values in the function or method definition. <br>
+**Yes**:
+<pre>
+def foo(a, b=None):
+        if b is None:
+            b = []
+</pre>
+**No**: `def foo(a, b=[]):`
 
 ### Others
 * Use `''.startswith()` and `''.endswith()` instead of string slicing to check for prefixes or suffixes.
@@ -90,7 +101,7 @@ if not len(seq)
 **Yes**:   `if greeting:` <br>
 **No**:    `if greeting == True:`
 
-
 ## Further Reading
 https://www.python.org/dev/peps/pep-0008/#tabs-or-spaces
+
 https://google-styleguide.googlecode.com/svn/trunk/pyguide.html
