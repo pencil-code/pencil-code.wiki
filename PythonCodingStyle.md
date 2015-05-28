@@ -125,6 +125,7 @@ Start each file with the file ID, main authors' names and a short description of
 
 ### Import Libraries
 * Import numpy as _np_ instead of _N_.
+* Import pylab as _plt_ instead of _P_.
 
 
 ## Further Reading
