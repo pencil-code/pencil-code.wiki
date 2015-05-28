@@ -54,7 +54,7 @@ def complex(real, imag = 0.0):
 Paragraphs inside a block comment are separated by a line containing a single # .
 
 ### Docstrings
-Always use docstrings for functions which can be accessed by the user.
+Always use docstrings for classes and functions which can be accessed by the user. Since every individual has different tastes concerning the style we can handle it liberally for the moment. However, always keep the docstring clear and descriptive, explain all parameters and show the default values.
 <pre>
 def complex(real=0.0, imag=0.0):
         """Form a complex number.
