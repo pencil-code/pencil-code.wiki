@@ -108,7 +108,7 @@ if not len(seq)
 ## Pencil Code Specific Style
 
 ### Objects
-Use objects as much as possible. When you write a function try to embed it into a class as __init__ function which should return the desired result. This has the advanteage of adding methods to the returned object which can modify the data.
+Use objects as much as possible. When you write a function try to embed it into a class as __init__ function which should return the desired result. This has the advantage of adding methods to the returned object which can modify the data.
 
 ### File Headers
 Start each file with the file ID, main authors' names and a short description of the routines.
