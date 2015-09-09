@@ -107,8 +107,12 @@ if not len(seq)
 
 ## Pencil Code Specific Style
 
-### Objects
-Use objects as much as possible. When you write a function try to embed it into a class as __init__ function which should return the desired result. This has the advantage of adding methods to the returned object which can modify the data.
+### Classes/Objects
+Use classes as much as possible. When you write a function try to embed it into a class as __init__ function which should return the desired result. This has the advantage of adding methods to the returned object which can modify the data.
+Read-methods always give back objects containing the whole information (container philosophy). Therefore we use classes if possible.
+
+### Data Directory
+The default data directory is always './data' and not 'data'.
 
 ### File Headers
 Start each file with the file ID, main authors' names and a short description of the routines.
