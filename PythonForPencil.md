@@ -110,7 +110,7 @@ Reading the time series file is very easy. Simply type
 ```python
 ts = pc.read_ts()
 ```
-and python plots parts of the time series and stores the data in the variable `ts`. The physical quantities are members of the object `ts` and can be accessed accordingly, e.g. `ts.t, ts.emag`. To check which other variables are stored simply do the tab auto completion `ts. <TAB>`.
+and python stores the data in the variable `ts`. The physical quantities are members of the object `ts` and can be accessed accordingly, e.g. `ts.t, ts.emag`. To check which other variables are stored simply do the tab auto completion `ts. <TAB>`.
 
 Plot the data with the matplotlib commands:
 ```python
