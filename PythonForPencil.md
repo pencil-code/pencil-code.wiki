@@ -44,7 +44,7 @@ import atexit
 #import readline
 import rlcompleter
 
-# enables search with CTR+r in the history
+# Enable search with CTR+r in the history.
 try:
     import readline
 except ImportError:
@@ -53,7 +53,7 @@ else:
     import rlcompleter
     readline.parse_and_bind("tab: complete")
 
-# enables command history
+# Enables command history.
 historyPath = os.path.expanduser("~/.pyhistory")
 
 def save_history(historyPath=historyPath):
@@ -84,9 +84,9 @@ String Form:<function dot at 0x7f9d96cb0cf8>
 File:       ~/pencil-code/python/pencil/math/vector_multiplication.py
 Definition: pc.dot(a, b)
 Docstring:
-take dot product of two pencil-code vectors a & b with shabe
+take dot product of two pencil-code vectors a & b with shape
 
-a.shape = (3,mz,my,mx)
+a.shape = (3, mz, my, mx)
 ```
 You can also use `help(pc.dot)` for a more complete documentation of the command.
 
@@ -100,7 +100,7 @@ pc.read_ts(filename='time_series.dat', datadir='data', double=0, print_std=0, qu
 ```
 You can change the values by simply typing e.g.
 ```python
-pc.read_ts(plot_data = False)
+pc.read_ts(plot_data=False)
 ```
 
 
@@ -132,13 +132,13 @@ var = pc.read_var()
 
 Read slice files:
 ```python
-slices, t = pc.read_slices(field = 'bb1', extension = 'xy')
+slices, t = pc.read_slices(field='bb1', extension='xy')
 ```
-This returns the array `slices` with indices `slices[nTimes,my,mx]` and the time array `t`.
+This returns the array `slices` with indices `slices[nTimes, my, mx]` and the time array `t`.
 
 If you want to plot e.g. the x-component of the magnetic field at the central plane simply type:
 ```python
-plt.imshow(zip(*var.bb[0,128,:,:]), origin = 'lower', extent = [-4,4,-4,4], interpolation = 'nearest', cmap = 'hot')
+plt.imshow(zip(*var.bb[0, 128, :, :]), origin='lower', extent=[-4, 4, -4, 4], interpolation='nearest', cmap='hot')
 ```
 For a complete list of arguments of `plt.imshow` refer to its documentation.
 
@@ -147,7 +147,7 @@ For a more interactive function plot use:
 pc.animate_interactive(slices, t)
 ```
 
-**Be aware:** arrays from the reading routines are ordered `f[nvar,mz,my,mx]`, i.e. reversed to IDL. This affects reading var files and slice files.
+**Be aware:** arrays from the reading routines are ordered `f[nvar, mz, my, mx]`, i.e. reversed to IDL. This affects reading var files and slice files.
 
 
 ## Examples
@@ -160,33 +160,33 @@ import pencil as pc
 import numpy as np
 import pylab as plt
 
-# read the time_series.dat
-ts = pc.read_ts(quiet = True, plot_data = False)
+# Read the time_series.dat.
+ts = pc.read_ts(quiet=True, plot_data=False)
 
-# prepare the plot
-# set the size and margins
+# Prepare the plot.
+# Set the size and margins.
 width = 8
 height = 6
 plt.rc("figure.subplot", left=0.2)
 plt.rc("figure.subplot", right=0.95)
 plt.rc("figure.subplot", bottom=0.15)
 plt.rc("figure.subplot", top=0.90)
-figure = plt.figure(figsize = (width, height))
+figure = plt.figure(figsize=(width, height))
 axes = plt.subplot(111)
 
-# make the actual plot
-plt.semilogy(ts.t, ts.brms/ts.brms[0], linestyle = '-', linewidth = 2, color = 'black', label = r'$\langle\bar{B}\rangle/\langle\bar{B}\rangle(0)$')
-plt.semilogy(ts.t, ts.jrms/ts.jrms[0], linestyle = '--', linewidth = 2, color = 'blue', label = r'$\langle\bar{J}\rangle/\langle\bar{J}\rangle(0)$')
-plt.semilogy(ts.t, ts.jmax/ts.jmax[0], linestyle = ':', linewidth = 2, color = 'red', label = r'$J_{\rm max}/J_{\rm max}(0)$')
+# Make the actual plot.
+plt.semilogy(ts.t, ts.brms/ts.brms[0], linestyle='-', linewidth=2, color='black', label=r'$\langle\bar{B}\rangle/\langle\bar{B}\rangle(0)$')
+plt.semilogy(ts.t, ts.jrms/ts.jrms[0], linestyle='--', linewidth=2, color='blue', label=r'$\langle\bar{J}\rangle/\langle\bar{J}\rangle(0)$')
+plt.semilogy(ts.t, ts.jmax/ts.jmax[0], linestyle=':', linewidth=2, color='red', label=r'$J_{\rm max}/J_{\rm max}(0)$')
 
-plt.xlabel(r'$t$', fontsize = 25)
-plt.ylabel(r'$\langle\bar{B}\rangle, \langle\bar{J}\rangle, J_{\rm max}$', fontsize = 25)
-plt.title('various quantities', fontsize = 25, family = 'serif')
+plt.xlabel(r'$t$', fontsize=25)
+plt.ylabel(r'$\langle\bar{B}\rangle, \langle\bar{J}\rangle, J_{\rm max}$', fontsize=25)
+plt.title('various quantities', fontsize=25, family='serif')
 
-# legend
-plt.legend(loc = 1, shadow = False, fancybox = False, numpoints = 1)
+# Prepare the legend.
+plt.legend(loc=1, shadow=False, fancybox=False, numpoints=1)
 leg = plt.gca().get_legend()
-# change the font size of the legend
+# Change the font size of the legend.
 ltext = leg.get_texts() # all the text.Text instance in the legend
 for k in range(len(ltext)):
     legLine = ltext[k]
@@ -195,17 +195,17 @@ frame = leg.get_frame()
 frame.set_facecolor('1.0')
 leg.draw_frame(False)
 
-# make plot pretty
-plt.xticks(fontsize=20, family = 'serif')
-plt.yticks(fontsize=20, family = 'serif')
-axes.tick_params(axis = 'both', which = 'major', length = 8)
-axes.tick_params(axis = 'both', which = 'minor', length = 4)
+# Make plot pretty.
+plt.xticks(fontsize=20, family='serif')
+plt.yticks(fontsize=20, family='serif')
+axes.tick_params(axis='both', which='major', length=8)
+axes.tick_params(axis='both', which='minor', length=4)
 
-# create an offset between the xylabels and the axes
+# Create an offset between the xylabels and the axes.
 for label in axes.xaxis.get_ticklabels():
-    label.set_position((0,-0.03))
+    label.set_position((0, -0.03))
 for label in axes.yaxis.get_ticklabels():
-    label.set_position((-0.03,0))
+    label.set_position((-0.03, 0))
 ```
 
 
@@ -217,7 +217,7 @@ import numpy as np
 import pylab as plt
 
 # read the slices
-slices, t = pc.read_slices(field = 'bb1', extension = 'xy')
+slices, t = pc.read_slices(field='bb1', extension='xy')
 
 # read the grid size
 grid = pc.read_grid()
@@ -226,39 +226,39 @@ x1 = grid.x[-4]
 y0 = grid.y[3]
 y1 = grid.y[-4]
 
-# prepare the plot
-# set the size and margins
+# Prepare the plot.
+# Set the size and margins.
 width = 8
 height = 6
 plt.rc("figure.subplot", left=0.15)
 plt.rc("figure.subplot", right=0.95)
 plt.rc("figure.subplot", bottom=0.15)
 plt.rc("figure.subplot", top=0.95)
-figure = plt.figure(figsize = (width, height))
+figure = plt.figure(figsize=(width, height))
 axes = plt.subplot(111)
 
-# make the actual plot
-plt.imshow(zip(*slices[0,:,:]), origin = 'lower', interpolation = 'nearest', cmap = 'hot', extent = [x0, x1, y0, y1])
-plt.xlabel(r'$x$', fontsize = 25)
-plt.ylabel(r'$y$', fontsize = 25)
+# Make the actual plot.
+plt.imshow(zip(*slices[0,:,:]), origin='lower', interpolation='nearest', cmap='hot', extent=[x0, x1, y0, y1])
+plt.xlabel(r'$x$', fontsize=25)
+plt.ylabel(r'$y$', fontsize=25)
 
-# colorbar
+# Set the colorbar.
 cb = plt.colorbar()
-cb.set_label(r'$B_{x}(x,y,z=0)$', fontsize = 25)
+cb.set_label(r'$B_{x}(x,y,z=0)$', fontsize=25)
 cbytick_obj = plt.getp(cb.ax.axes, 'yticklabels')
-plt.setp(cbytick_obj, fontsize = 15, family = 'serif')
+plt.setp(cbytick_obj, fontsize=15, family='serif')
 
-# make plot pretty
-plt.xticks(fontsize=20, family = 'serif')
-plt.yticks(fontsize=20, family = 'serif')
-axes.tick_params(axis = 'both', which = 'major', length = 8)
-axes.tick_params(axis = 'both', which = 'minor', length = 4)
+# Make plot pretty.
+plt.xticks(fontsize=20, family='serif')
+plt.yticks(fontsize=20, family='serif')
+axes.tick_params(axis='both', which='major', length=8)
+axes.tick_params(axis='both', which='minor', length=4)
 
-# create an offset between the xylabels and the axes
+# Create an offset between the xylabels and the axes.
 for label in axes.xaxis.get_ticklabels():
-    label.set_position((0,-0.03))
+    label.set_position((0, -0.03))
 for label in axes.yaxis.get_ticklabels():
-    label.set_position((-0.03,0))
+    label.set_position((-0.03, 0))
 ```
 
 
