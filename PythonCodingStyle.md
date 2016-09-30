@@ -131,6 +131,37 @@ Start each file with the file ID, main authors' names and a short description of
 * Import numpy as _np_ instead of _N_.
 * Import pylab as _plt_ instead of _P_.
 
+If you need to access libraries in some routines in your module,
+import them in the routine, rather than the head of the module.
+That way they are not visible by the user.
+
+**Yes**:
+<pre>
+# my_module.py
+
+class MyClass(object):
+    """
+    Some documentation.
+    """
+
+    def __init__(self):
+        import numpy as np
+
+        self.pi = np.pi
+</pre>
+**No**:
+<pre>
+# my_module.py
+import numpy as np
+
+class MyClass(object):
+    """
+    Some documentation.
+    """
+
+    def __init__(self):
+        self.pi = np.pi</pre>
+</pre>
 
 ## Further Reading
 https://www.python.org/dev/peps/pep-0008/#tabs-or-spaces
