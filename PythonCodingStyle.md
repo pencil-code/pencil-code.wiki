@@ -68,6 +68,8 @@ def complex(real=0.0, imag=0.0):
 ### Naming Convention
 module_name, package_name, ClassName, method_name, ExceptionName, function_name, GLOBAL_CONSTANT_NAME, global_var_name, instance_var_name, function_parameter_name, local_var_name
 
+Exceptions for >our< code: datadir, varfile, varfiles, ...
+
 ### pylint
 Run pylint over your code. pylint is a tool for finding bugs and style problems in Python source code. It finds problems that are typically caught by a compiler for less dynamic languages like C and C++.
 
