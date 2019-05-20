@@ -150,6 +150,45 @@ pc.animate_interactive(slices, t)
 **Be aware:** arrays from the reading routines are ordered `f[nvar, mz, my, mx]`, i.e. reversed to IDL. This affects reading var files and slice files.
 
 
+## Create a custom VAR0 or var.dat.
+
+With the functionality of writing snapshots directly into `VAR*` or `var.dat` the user can now generate an initial condition directly from a numpy array or modify the last snapshot and continue running. The function to be used is in `python/pencilnew/io/snapshot.py` and is called `write_snapshot`. Here we outline how to generate an initial condition. For modifying the `var.dat` only the last steps are necessary.
+
+First we need an empty run. For this let us use `samples/kin-dynamo`
+```bash
+cd pencil-code/samples/kin-dynamo
+pc_setupsrc
+```
+In principle we can use any initial condition, as we are going to over write it. But it is cleaner to use
+```
+INITIAL_CONDITION = noinitial_condition
+```
+in `src/Makefile.local`. Compile and start:
+```bash
+make
+pc_start
+```
+This generates a `VAR0` and `var.dat` in every proc directory.
+
+Our snapshot writing routine needs to know the cpu structure. Furthermore, we need to know the indices of the primary variables. The first can be obtained from `src/cparam.local`, while the latter can be read from the newly generated `data/index.pro`. The numpy arrays that are written need to have the shape [nvar, nz, ny, nz] with the correct order of variables and no ghost zones. Optionally, the number of ghost zones, which is usually 3, can be specified.
+
+Putting it all together our python routine would look something like this:
+```Python
+import numpy as np
+import pencilnew as pn
+
+# Read the data to obtain the shape of the arrays, rather than the actual data.
+var = pn.read.var(trimall=True)
+
+# Modify the data.
+var.aa += np.random.random(var.aa.shape)
+
+# Write the new VAR0 and var.dat files.
+pn.io.write_snapshot(var.aa, file_name='VAR0', nprocx=1, nprocy=1, nprocz=1)
+pn.io.write_snapshot(var.aa, file_name='var.dat', nprocx=1, nprocy=1, nprocz=1)
+```
+
+
 ## Examples
 
 Standard plots with any plotting library are not the prettiest ones. The same is true for matplotlib. Here are a few pretty examples of plots where the default style is changed. You can add your commands into a script e.g. `plot_results.py` and execute it in IPython with `execfile('plot_results.py')`.
