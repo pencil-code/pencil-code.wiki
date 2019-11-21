@@ -105,7 +105,7 @@ if not len(seq)
 * Don't compare boolean values to True or False using == . <br>
 **Yes**:   `if greeting:` <br>
 **No**:    `if greeting == True:`
-
+* Check if a variable has a particular type by using `isinstance`, e.g.: `isinstance(my_variable, list)`.
 
 ## Pencil Code Specific Style
 
