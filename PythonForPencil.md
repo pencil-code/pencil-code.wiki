@@ -78,7 +78,7 @@ export PYTHONSTARTUP=~/.pythonrc
 
 For a list of all Pencil Code commands start IPython and type `pc. <TAB>` (as with auto completion). To access the help of any command just type the command followed by a '?' (no spaces), e.g.:
 ```python
-In [1]: pc.dot?
+In [1]: pc.math.dot?
 Type:       function
 String Form:<function dot at 0x7f9d96cb0cf8>
 File:       ~/pencil-code/python/pencil/math/vector_multiplication.py
@@ -88,7 +88,7 @@ take dot product of two pencil-code vectors a & b with shape
 
 a.shape = (3, mz, my, mx)
 ```
-You can also use `help(pc.dot)` for a more complete documentation of the command.
+You can also use `help(pc.math.dot)` for a more complete documentation of the command.
 
 There are various reading routines for the Pencil Code data. All of them return an object with the data. To store the data into a user defined variable type e.g.
 ```python
@@ -256,10 +256,10 @@ import numpy as np
 import pylab as plt
 
 # Read the slices.
-slices, t = pc.read.slices(field='bb1', extension='xy')
+slices = pc.read.slices(field='bb1', extension='xy')
 
 # Read the grid size.
-grid = pc.read_grid()
+grid = pc.read.grid()
 x0 = grid.x[3]
 x1 = grid.x[-4]
 y0 = grid.y[3]
@@ -277,7 +277,7 @@ figure = plt.figure(figsize=(width, height))
 axes = plt.subplot(111)
 
 # Make the actual plot.
-plt.imshow(zip(*slices[0,:,:]), origin='lower', interpolation='nearest', cmap='hot', extent=[x0, x1, y0, y1])
+plt.imshow(zip(*slices.xy.bb1[0, :, :]), origin='lower', interpolation='nearest', cmap='hot', extent=[x0, x1, y0, y1])
 plt.xlabel(r'$x$', fontsize=25)
 plt.ylabel(r'$y$', fontsize=25)
 
