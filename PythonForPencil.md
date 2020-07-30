@@ -82,7 +82,7 @@ In [1]: pc.dot?
 Type:       function
 String Form:<function dot at 0x7f9d96cb0cf8>
 File:       ~/pencil-code/python/pencil/math/vector_multiplication.py
-Definition: pc.dot(a, b)
+Definition: pc.math.dot(a, b)
 Docstring:
 take dot product of two pencil-code vectors a & b with shape
 
@@ -92,15 +92,15 @@ You can also use `help(pc.dot)` for a more complete documentation of the command
 
 There are various reading routines for the Pencil Code data. All of them return an object with the data. To store the data into a user defined variable type e.g.
 ```python
-ts = pc.read_ts()
+ts = pc.read.ts()
 ```
 Most commands take some arguments. For most of them there is a default value, e.g.
 ```python
-pc.read_ts(filename='time_series.dat', datadir='data', double=0, print_std=0, quiet=0, plot_data=True, comment_char='#')
+pc.read.ts(file_name='time_series.dat', datadir='data')
 ```
 You can change the values by simply typing e.g.
 ```python
-pc.read_ts(plot_data=False)
+pc.read.ts(datadir='other_run/data')
 ```
 
 
@@ -108,7 +108,7 @@ pc.read_ts(plot_data=False)
 
 Reading the time series file is very easy. Simply type
 ```python
-ts = pc.read_ts()
+ts = pc.read.ts()
 ```
 and python stores the data in the variable `ts`. The physical quantities are members of the object `ts` and can be accessed accordingly, e.g. `ts.t, ts.emag`. To check which other variables are stored simply do the tab auto completion `ts. <TAB>`.
 
@@ -127,24 +127,24 @@ plt.savefig('plot.eps')
 
 Read var files:
 ```python
-var = pc.read_var()
+var = pc.read.var()
 ```
 
 Read slice files:
 ```python
-slices, t = pc.read_slices(field='bb1', extension='xy')
+slices = pc.read.slices(field='bb1', extension='xy')
 ```
-This returns the array `slices` with indices `slices[nTimes, my, mx]` and the time array `t`.
+This returns an object `slices` with members `t` and `xy`. The last contains the additional member `xy`.
 
 If you want to plot e.g. the x-component of the magnetic field at the central plane simply type:
 ```python
-plt.imshow(zip(*var.bb[0, 128, :, :]), origin='lower', extent=[-4, 4, -4, 4], interpolation='nearest', cmap='hot')
+plt.imshow(var.bb[0, 128, :, :].T, origin='lower', extent=[-4, 4, -4, 4], interpolation='nearest', cmap='hot')
 ```
 For a complete list of arguments of `plt.imshow` refer to its documentation.
 
 For a more interactive function plot use:
 ```python
-pc.animate_interactive(slices, t)
+pc.animate.interactive(slices.xy.bb, slices.t)
 ```
 
 **Be aware:** arrays from the reading routines are ordered `f[nvar, mz, my, mx]`, i.e. reversed to IDL. This affects reading var files and slice files.
@@ -152,7 +152,7 @@ pc.animate_interactive(slices, t)
 
 ## Create a custom VAR0 or var.dat.
 
-With the functionality of writing snapshots directly into `VAR*` or `var.dat` the user can now generate an initial condition directly from a numpy array or modify the last snapshot and continue running. The function to be used is in `python/pencilnew/io/snapshot.py` and is called `write_snapshot`. Here we outline how to generate an initial condition. For modifying the `var.dat` only the last steps are necessary.
+With the functionality of writing snapshots directly into `VAR*` or `var.dat` the user can now generate an initial condition directly from a numpy array or modify the last snapshot and continue running. The function to be used is in `python/pencil/io/snapshot.py` and is called `write_snapshot`. Here we outline how to generate an initial condition. For modifying the `var.dat` only the last steps are necessary.
 
 First we need an empty run. For this let us use `samples/kin-dynamo`
 ```bash
@@ -175,17 +175,17 @@ Our snapshot writing routine needs to know the cpu structure. Furthermore, we ne
 Putting it all together our python routine would look something like this:
 ```Python
 import numpy as np
-import pencilnew as pn
+import pencil as pc
 
 # Read the data to obtain the shape of the arrays, rather than the actual data.
-var = pn.read.var(trimall=True)
+var = pc.read.var(trimall=True)
 
 # Modify the data.
 var.aa += np.random.random(var.aa.shape)
 
 # Write the new VAR0 and var.dat files.
-pn.io.write_snapshot(var.aa, file_name='VAR0', nprocx=1, nprocy=1, nprocz=1)
-pn.io.write_snapshot(var.aa, file_name='var.dat', nprocx=1, nprocy=1, nprocz=1)
+pc.io.write_snapshot(var.aa, file_name='VAR0', nprocx=1, nprocy=1, nprocz=1)
+pc.io.write_snapshot(var.aa, file_name='var.dat', nprocx=1, nprocy=1, nprocz=1)
 ```
 
 
@@ -200,7 +200,7 @@ import numpy as np
 import pylab as plt
 
 # Read the time_series.dat.
-ts = pc.read_ts(quiet=True, plot_data=False)
+ts = pc.read.ts()
 
 # Prepare the plot.
 # Set the size and margins.
@@ -255,10 +255,10 @@ import pencil as pc
 import numpy as np
 import pylab as plt
 
-# read the slices
-slices, t = pc.read_slices(field='bb1', extension='xy')
+# Read the slices.
+slices, t = pc.read.slices(field='bb1', extension='xy')
 
-# read the grid size
+# Read the grid size.
 grid = pc.read_grid()
 x0 = grid.x[3]
 x1 = grid.x[-4]
