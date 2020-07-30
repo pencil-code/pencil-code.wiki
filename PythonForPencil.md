@@ -2,9 +2,15 @@
 
 ## Installation
 
-For modern operating systems, Python is generally installed together with the system. If not, it can be installed via your preferred package manager or downloaded from the website https://www.python.org/. For convenience, I strongly recommend to also install [IPython](http://ipython.org/), which is a more convenient console for python. You will also need the [NumPy](http://www.numpy.org/), [matplotlib](http://matplotlib.org/) and [Tk](http://www.tcl.tk/) library.
+For modern operating systems, Python is generally installed together with the system. If not, it can be installed via your preferred package manager or downloaded from the website https://www.python.org/. For convenience, I strongly recommend to also install [IPython](http://ipython.org/), which is a more convenient console for python. You will also need the [NumPy](http://www.numpy.org/), [matplotlib](http://matplotlib.org/), [h5py](https://www.h5py.org/) and [Tk](http://www.tcl.tk/) library.
 
 Perhaps the easiest way to obtain all the required software mentioned above is install either Continuum's [Anaconda](https://store.continuum.io/cshop/anaconda/) or Enthought's [Canopy](https://www.enthought.com/products/canopy/). These Python distributions also provide (or indeed are) integrated graphical development environments.
+
+Another way of installing libraries, particularly on a cluster without root privileges you can use pip or pip3:
+```sh
+pip install h5py
+pip3 install h5py
+```
 
 In order for python to find the Pencil Code commands you will have to add to your .bashrc:
 ```sh
