@@ -23,8 +23,7 @@ And without understanding an opponent _fully_, one has no right to answer.
 # Code of Conduct
 Although spaces may feel informal at times, we want to remind ourselves that this is a professional space.
 As such, the Pencil Code community adheres to a code of conduct adapted from the
-[Contributor Covenant][https://www.contributor-covenant.org/] code of conduct.
+Contributor Covenant (https://www.contributor-covenant.org/) code of conduct.
 All contributors will be required to confirm they have read our
-[code of conduct][https://github.com/pencil-code/pencil-code/blob/master/license/CODE_OF_CONDUCT.md],
-and are expected to adhere to it
-in all Pencil Code spaces and associated interactions.
+code of conduct (https://github.com/pencil-code/pencil-code/blob/master/license/CODE_OF_CONDUCT.md),
+and are expected to adhere to it in all Pencil Code spaces and associated interactions.
