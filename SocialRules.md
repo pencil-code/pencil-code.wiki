@@ -19,3 +19,12 @@ For an electronic discussion, there is no such thing as a meta-level of informat
 Only then, one has a chance to understand the opponent right.
 And without understanding an opponent _fully_, one has no right to answer.
 (Philippe)
+
+# Code of Conduct
+Although spaces may feel informal at times, we want to remind ourselves that this is a professional space.
+As such, the Pencil Code community adheres to a code of conduct adapted from the
+[Contributor Covenant][https://www.contributor-covenant.org/] code of conduct.
+All contributors will be required to confirm they have read our
+[code of conduct][https://github.com/pencil-code/pencil-code/blob/master/license/CODE_OF_CONDUCT.md],
+and are expected to adhere to it
+in all Pencil Code spaces and associated interactions.
