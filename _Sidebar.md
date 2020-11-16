@@ -13,4 +13,4 @@ SVN:
 
 Python:
 * [Python Coding Style](PythonCodingStyle)
-- [Python For Pencil](PythonForPencil)
+* [Python For Pencil](PythonForPencil)
