@@ -150,7 +150,7 @@ For a complete list of arguments of `plt.imshow` refer to its documentation.
 
 For a more interactive function plot use:
 ```python
-pc.animate.interactive(slices.xy.bb, slices.t)
+pc.visu.animate_interactive(slices.xy.bb, slices.t)
 ```
 
 **Be aware:** arrays from the reading routines are ordered `f[nvar, mz, my, mx]`, i.e. reversed to IDL. This affects reading var files and slice files.
