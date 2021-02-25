@@ -14,4 +14,4 @@ SVN:
 Python:
 * [Python Coding Style](PythonCodingStyle)
 * [Python For Pencil](PythonForPencil)
-* [Automatic documentation](indexPC)
+* [IDL - Python Guide]()
